@@ -1,0 +1,22 @@
+<div class="login-container">
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <h2>Login</h2>
+
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" placeholder="Enter email" />
+    <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" class="error">
+      Valid email is required
+    </div>
+
+    <label for="password">Password</label>
+    <input id="password" type="password" formControlName="password" placeholder="Enter password" />
+    <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" class="error">
+      Password must be at least 6 characters
+    </div>
+
+    <label for="storecode">Store Code</label>
+    <input id="storecode" type="storecode" formControlName="storecode" placeholder="Enter storecode" />
+   
+    <button type="submit" [disabled]="loginForm.invalid">Login</button>
+  </form>
+</div>

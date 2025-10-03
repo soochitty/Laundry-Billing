@@ -1,0 +1,104 @@
+<div class="order-page">
+  <!-- Top Bar -->
+ 
+
+  <div class="content">
+    <!-- Left Garment Section -->
+    <div class="garment-section">
+     
+      <div style="width: 100%;padding: 1%">
+        <div>
+          <div class="button-group">
+            <button class='button' *ngFor="let option of services" [class.active]="selectedService === option"
+              (click)="selectedService = option">
+              {{ option }}
+            </button>
+
+            <!-- <li class='button' *ngFor="let service of services">{{service}}</li> -->
+          </div>
+          <hr>
+          <div class="button-group">
+            <button class='button' [class.active]="selectedGarmentTypes === 'Mens'" (click)="selectedGarmentTypes = 'Mens'">
+              Mens
+            </button>
+            <button class='button' [class.active]="selectedGarmentTypes === 'Womens'" (click)="selectedGarmentTypes = 'Womens'">
+              Womens
+            </button>
+            <button class='button' [class.active]="selectedGarmentTypes === 'Kids'" (click)="selectedGarmentTypes = 'Kids'">
+              Kids
+            </button>
+            <button class='button' [class.active]="selectedGarmentTypes === 'HouseHolds'"
+              (click)="selectedGarmentTypes = 'HouseHolds'">
+              HouseHolds
+            </button>
+            <button class='button' [class.active]="selectedGarmentTypes === 'Shoes'" (click)="selectedGarmentTypes = 'Shoes'">
+              Shoes
+            </button>
+            <button class='button' [class.active]="selectedGarmentTypes === 'WOW Premium'"
+              (click)="selectedGarmentTypes = 'WOW Premium'">
+              WOW Premium
+            </button>
+            <button class='button' [class.active]="selectedGarmentTypes === 'Others'" (click)="selectedGarmentTypes = 'Others'">
+              Others
+            </button>
+            <!-- <li class='button' *ngFor="let service of services">{{service}}</li> -->
+          </div>
+          <hr>
+          <div class="garments-grid" *ngIf="selectedGarmentTypes == 'Mens'">
+            <div *ngFor="let g of typesofGarments.mensClothes" class="garment-card"
+            >
+              <img (click)="selectGarment(g)" [src]="g.image" alt="{{ g.name }}" />
+              <p>{{ g.name }}</p>
+              <span class="price">₹{{ g.price }}</span>
+            </div>
+          </div>
+
+          <div class="garments-grid" *ngIf="selectedGarmentTypes == 'Womens'">
+            <div *ngFor="let g of typesofGarments.womensClothes" class="garment-card">
+              <img (click)="selectGarment(g)" [src]="g.image" alt="{{ g.name }}" />
+              <p>{{ g.name }}</p>
+              <span class="price">₹{{ g.price }}</span>
+            </div>
+          </div>
+
+          <div class="garments-grid" *ngIf="selectedGarmentTypes == 'HouseHolds'">
+            <div *ngFor="let g of typesofGarments.houseHold" class="garment-card">
+              <img src="../../../assets/Images/shirt.jpg" alt="{{ g.name }}" />
+              <p>{{ g.name }}</p>
+              <span class="price">₹{{ g.price }}</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right Order Details -->
+    <div class="order-details">
+       <div class="quantity-box">
+      <button (click)="quantity=quantity==0?0:quantity-1">-</button>
+      <span>{{ quantity }}</span>
+      <button (click)="quantity=quantity+1">+</button>
+      
+    </div>
+    <label class="price-label">Price</label>
+    <input class="price" style="font-size: 25px;" type="number"  [(ngModel)]="price " >
+    <button class="btn" (click)="showModal=true;topUpserviceType='Top Up' ">Top up Service</button>
+    <button class="btn" (click)="showModal=true;topUpserviceType='Brands' ">Brand</button>
+    <button class="btn"  (click)="showModal=true;topUpserviceType='Defects' ">Defects</button>
+    <button class="btn"  (click)="showModal=true;topUpserviceType='Colors' ">Colors</button>
+    <br>
+    <button class="btn">Cancel</button>
+      <button class="save-btn" (click)="addOeder()">Add to Order</button>
+    </div>
+  </div>
+
+</div>
+
+<app-modal-popup
+  *ngIf="showModal"
+  (close)="showModal = false"
+  (save)="handleServiceSave($event)"
+  [serviceType]="topUpserviceType">
+</app-modal-popup>

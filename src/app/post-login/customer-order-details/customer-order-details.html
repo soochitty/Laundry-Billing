@@ -1,0 +1,78 @@
+<!-- Customer Header Card -->
+<div class="card customer-header">
+  <div class="header-left">
+    <h2>Customer Order Details</h2>
+    <p class="customer-info">{{customer?.name}}</p>
+    <p class="contact">{{customer?.phone}} | {{customer?.email}} </p>
+    <!-- <div class="tags">
+        <span class="tag yellow">Medium Starch</span>
+        <span class="tag orange">Hard Starch | Flat Pressing II</span>
+      </div> -->
+    <!-- <div class="rating">⭐⭐⭐⭐⭐</div> -->
+  </div>
+  <div class="header-right">
+    <p class="last-visit">Last Visit: <b>0 Day(s) ago</b></p>
+    <button class="btn primary">Show Details</button>
+    <button class="btn">Edit</button>
+  </div>
+  <div class="summary">
+    <span>Pending Orders: <b>5</b></span>
+    <span>Amount Due: <b>1794.00</b></span>
+    <span>Pcs Under Process: <b>4</b></span>
+    <span>Pcs Ready: <b>10</b></span>
+  </div>
+</div>
+
+<!-- Orders Table -->
+<div class="card">
+  <p *ngIf="orders.length == 0 ">No orders yet</p>
+  <table *ngIf="orders.length > 0" class="order-table">
+    <thead>
+      <tr>
+        <th>Order No.</th>
+        <th>Order Date</th>
+        <th>Due Date</th>
+        <th>Total Pcs</th>
+        <th>Under Process</th>
+        <th>Delivered</th>
+        <th>Ready</th>
+        <th>Amount</th>
+        <th>Balance</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <tr *ngFor="let order of orders">
+        <td>{{ order.no }}</td>
+        <td>{{ order.orderDate }}</td>
+        <td>{{ order.dueDate }}</td>
+        <td>{{ order.total }}</td>
+        <td>{{ order.underProcess }}</td>
+        <td>{{ order.delivered }}</td>
+        <td>{{ order.ready }}</td>
+        <td>{{ order.amount }}</td>
+        <td>{{ order.balance }}</td>
+        <td>
+          <span [class.green]="order.status === '✔'" [class.red]="order.status === '✘'">
+            {{ order.status }}
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Action Buttons -->
+  <div class="actions">
+    <div class="left">
+      <button class="btn">Export to Excel</button>
+      <button class="btn">SMS Balance</button>
+      <button class="btn">Send Email</button>
+    </div>
+    <div class="right">
+      <button class="btn right" (click)="redirectToCreateorder()" >Create Order</button>
+      <button class="btn">Pick Up</button>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,356 @@
+.order-page {
+  font-family: Arial, sans-serif;
+  padding: 10px;
+}
+
+/* Top bar */
+.top-bar {
+  background: #007bff;
+  color: white;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 6px;
+}
+
+.top-actions button {
+  margin-left: 10px;
+  background: white;
+  color: #007bff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.top-actions .user {
+  margin-left: 15px;
+  font-weight: bold;
+}
+
+/* Content layout */
+.content {
+  display: flex;
+  margin-top: 15px;
+  gap: 20px;
+}
+
+/* Garment Section */
+.garment-section {
+  flex: 2;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #f9f9f9;
+  min-height: 350px;
+}
+
+.garment-box {
+  border: 2px dashed #aaa;
+  width: 90%;
+  height: 10%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  margin: 5% auto;
+}
+
+/* Order Details */
+.order-details {
+  flex: 1;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  padding: 15px;
+}
+
+.order-details h3 {
+  margin-top: 0;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+  margin: 10px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 6px;
+  margin-top: 4px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.row>div {
+  flex: 1;
+}
+
+.save-btn {
+  margin-top: 15px;
+  width: 100%;
+  padding: 10px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Bottom Action Buttons */
+.bottom-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bottom-actions button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  background: #eee;
+  cursor: pointer;
+}
+
+.bottom-actions button:hover {
+  background: #ddd;
+}
+
+
+.button-group {
+  display: inline-flex;
+  border-radius: 4px;
+  overflow: hidden;
+  width: 100%;
+
+}
+
+.button-group button {
+  background-color: var(--primary-color);
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  outline: none;
+  margin: auto;
+}
+
+.button-group button.active {
+  background-color: var(--icon-color);
+  color: white;
+}
+
+.button-group button:not(:last-child) {
+  border-right: 1px solid #ccc;
+}
+
+
+/* Garments Grid */
+.garments-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 15px;
+  flex: 2;
+}
+
+.garment-card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  text-align: center;
+  padding: 10px;
+  cursor: pointer;
+  background: white;
+  transition: transform 0.2s;
+}
+
+.garment-card:hover {
+  transform: scale(1.05);
+}
+
+.garment-card img {
+  max-width: 80px;
+  margin-bottom: 8px;
+}
+
+.price {
+  display: block;
+  font-weight: bold;
+  color: #444;
+  margin-top: 5px;
+}
+
+.cart {
+  display: inline-flex;
+  border-radius: 4px;
+  overflow: hidden;
+  width: 100%;
+  height: 80px;
+  align-items: center;
+}
+
+.cart-image {
+  width: 80px;
+  height: 80px;
+  border: #444;
+}
+
+
+
+
+
+/* cart.component.css */
+.cart-container {
+  padding: 1rem;
+  background: #f9f9f9;
+  border-radius: 12px;
+}
+
+.cart-item {
+  display: flex;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  padding: 10px;
+  background: #fff;
+}
+
+.item-image {
+  width: 70px;
+  height: 70px;
+  border-radius: 8px;
+  margin-right: 12px;
+}
+
+.item-details {
+  flex: 1;
+}
+
+.item-price {
+  width: 20%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.quantity-section input {
+  width: 60px;
+  margin-left: 5px;
+}
+
+.item-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.item-actions button {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.item-actions .remove {
+  background: #f56565;
+  color: white;
+}
+
+.cart-summary {
+  margin-top: 15px;
+  padding: 10px;
+  background: #eef2f7;
+  border-radius: 8px;
+}
+
+
+
+.order-details-card {
+  width: 300px;
+  background: #f0f0f0;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  font-family: Arial, sans-serif;
+  flex: 1;
+  border: 1px solid #ddd;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.customer-info h4 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.customer-info p {
+  margin: 2px 0;
+  font-size: 13px;
+  color: #444;
+}
+
+.form-group {
+  margin: 10px 0;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.form-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.form-row div {
+  flex: 1;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 5px;
+  margin-top: 3px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin: 10px;
+}
+
+.totals p {
+  font-size: 14px;
+  margin: 5px 0;
+}
+
+.due {
+  font-size: 15px;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.save-btn {
+  width: 100%;
+  background: #007bff;
+  color: white;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.save-btn:hover {
+  background: #0056b3;
+}

@@ -1,0 +1,117 @@
+<div class="modal-backdrop" (click)="closeModal()"></div>
+
+<div class="modal-container" *ngIf="serviceType == 'Top Up'">
+  <h3 class="modal-title">Select Top-up Services</h3>
+
+  <div class="service-list">
+    <div class="service-row" *ngFor="let service of services">
+      <input type="checkbox"
+             [checked]="service.selected"
+             (change)="toggleService(service, $event)" />
+      <label style="width: 120px;">{{ service.name }}</label>
+
+      <input type="number"
+             [(ngModel)]="service.price"
+             min="0"
+             class="service-input"
+             [disabled]="!service.selected"
+             (input)="updateSummary()" />
+    </div>
+  </div>
+
+  <div class="summary-section">
+    <h4>Selected Services</h4>
+    <ul>
+      <li *ngFor="let item of selectedServices">
+        {{ item.name }} - ₹{{ item.price }}
+      </li>
+    </ul>
+
+    <p><b>Total Price:</b> ₹{{ totalPrice }}</p>
+  </div>
+
+  <div class="modal-actions">
+    <button class="btn" (click)="proceed()">Proceed</button>
+    <button class="btn cancel" (click)="closeModal()">Cancel</button>
+  </div>
+</div>
+
+
+<div class="modal-container" *ngIf="serviceType == 'Brands'">
+  <h3 class="modal-title">Select / Add Brands</h3>
+
+  <!-- Add New Brand -->
+  <div class="add-brand">
+    <input type="text" [(ngModel)]="newBrand" placeholder="Enter brand name" />
+    <button class="btn" (click)="addBrand()">Add</button>
+  </div>
+
+  <!-- Brand Buttons in Grid -->
+  <div class="brand-grid">
+    <button 
+      *ngFor="let brand of brands" 
+      class="brand-btn" 
+      [class.selected]="brand === selectedBrand"
+      (click)="selectBrand(brand)">
+      {{ brand }}
+    </button>
+  </div>
+
+  <div class="modal-actions">
+    <button class="btn" (click)="proceed()">Proceed</button>
+    <button class="btn cancel" (click)="closeModal()">Cancel</button>
+  </div>
+</div>
+
+
+<div class="modal-container" *ngIf="serviceType == 'Defects'">
+  <h3 class="modal-title">Select / Add Defects</h3>
+
+  <!-- Add New Brand -->
+  <div class="add-brand">
+    <input type="text" [(ngModel)]="newDefects" placeholder="Enter brand name" />
+    <button class="btn" (click)="addBrand()">Add</button>
+  </div>
+
+  <!-- Brand Buttons in Grid -->
+  <div class="brand-grid">
+    <button 
+      *ngFor="let defect of defects" 
+      class="brand-btn" 
+      [class.selected]="defect === selectedDefect"
+      (click)="selectedDefect =defect">
+      {{ defect }}
+    </button>
+  </div>
+
+  <div class="modal-actions">
+    <button class="btn" (click)="proceed()">Proceed</button>
+    <button class="btn cancel" (click)="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<div class="modal-container" *ngIf="serviceType == 'Colors'">
+  <h3 class="modal-title">Select / Add Defects</h3>
+
+  <!-- Add New Brand -->
+  <div class="add-brand">
+    <input type="text" [(ngModel)]="newBrand" placeholder="Enter brand name" />
+    <button class="btn" (click)="addBrand()">Add</button>
+  </div>
+
+  <!-- Brand Buttons in Grid -->
+  <div class="brand-grid">
+    <button 
+      *ngFor="let brand of brands" 
+      class="brand-btn" 
+      [class.selected]="brand === selectedBrand"
+      (click)="selectBrand(brand)">
+      {{ brand }}
+    </button>
+  </div>
+
+  <div class="modal-actions">
+    <button class="btn" (click)="proceed()">Proceed</button>
+    <button class="btn cancel" (click)="closeModal()">Cancel</button>
+  </div>
+</div>

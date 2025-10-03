@@ -1,0 +1,49 @@
+<div class="form-container">
+  <h2>Add New Customer</h2>
+
+  <form [formGroup]="customerForm" (ngSubmit)="onSubmit()">
+    <label>Name</label>
+    <input type="text" formControlName="name" placeholder="Enter name" />
+    <div class="error" *ngIf="customerForm.get('name')?.invalid && customerForm.get('name')?.touched">
+      Name is required
+    </div>
+
+    <label>Phone</label>
+    <input type="text" formControlName="phone" placeholder="Enter phone number" />
+    <div class="error" *ngIf="customerForm.get('phone')?.invalid && customerForm.get('phone')?.touched">
+      Enter a valid 10-digit phone number
+    </div>
+
+    <label>Email</label>
+    <input type="email" formControlName="email" placeholder="Enter email" />
+    <div class="error" *ngIf="customerForm.get('email')?.invalid && customerForm.get('email')?.touched">
+      Enter a valid email
+    </div>
+
+    <label>Address</label>
+    <textarea formControlName="address" placeholder="Enter address"></textarea>
+    <div class="error" *ngIf="customerForm.get('address')?.invalid && customerForm.get('address')?.touched">
+      Address is required
+    </div>
+
+    <label>City</label>
+    <input type="text" formControlName="city" placeholder="Enter city" />
+    <div class="error" *ngIf="customerForm.get('city')?.invalid && customerForm.get('city')?.touched">
+      City is required
+    </div>
+
+    <label>Pincode</label>
+    <input type="text" formControlName="pincode" placeholder="Enter pincode" />
+    <div class="error" *ngIf="customerForm.get('pincode')?.invalid && customerForm.get('pincode')?.touched">
+      Enter a valid 6-digit pincode
+    </div>
+
+    <label>State</label>
+    <input type="text" formControlName="state" placeholder="Enter state" />
+    <div class="error" *ngIf="customerForm.get('state')?.invalid && customerForm.get('state')?.touched">
+      State is required
+    </div>
+
+    <button type="submit" [disabled]="customerForm.invalid">Save Customer</button>
+  </form>
+</div>

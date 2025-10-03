@@ -1,0 +1,46 @@
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <span>You have {{ pendingRequests }} pending pick up requests.</span>
+      <div class="user-info">
+        <span>Hi, {{ userName }}</span>
+        <img src="https://via.placeholder.com/30" alt="user" class="avatar">
+      </div>
+    </header>
+
+    <!-- Search section -->
+    <section class="search-section">
+      <h2>99 Wash Bills Software</h2>
+
+      <div>
+        <label>
+          <input type="radio" name="searchType" checked> Search Customer (Name,Address,Mobile Number and Customer Id)
+        </label>
+        <label>
+          <input type="radio" name="searchType"> Search Invoice
+        </label>
+      </div>
+
+      <input type="text" placeholder="Search..." name="searchTerm" [(ngModel)]="searchTerm" class="search-box">
+      <ul  *ngIf="result?.length > 0" class="dropdown">
+  <li *ngFor="let c of result">
+   <a routerLink="/customer-order-detail/{{c?.name}}"> {{ c?.name }} - {{ c?.phone }} ({{ c?.city }})</a>
+  </li>
+</ul>
+      
+      <div class="actions">
+        <button class="btn" (click)="onSearchChange()">Search</button>
+        <button class="btn primary" routerLink="/new-customer">Add New Customer</button>
+        <button class="btn">Daily Dashboard</button>
+      </div>
+    </section>
+
+    <!-- Help section -->
+    <section class="help-section">
+      <h3>Get Started</h3>
+      <ol>
+        <li>Help me to add a new customer and create a new order <a href="#">Start Tour</a></li>
+        <li>Help me understand how to deliver garments post processing <a href="#">Start Tour</a></li>
+        <li>Help me to connect to support team for technical assistance <a href="#">Start Tour</a></li>
+      </ol>
+    </section>
